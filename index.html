@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anfid Clothes</title>
+<meta name="claude:search" content="Web de Anfid Clothes, tienda de ropa importada con marca propia. Fondo negro, estilo futurista y minimalista, todo en formas rectangulares. Un buzo 3D gira y cambia de color al hacer scroll, y los productos son fotos que abren WhatsApp directo. Parecida a una landing de streetwear premium.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--ink:#f2f2f2;--mut:#7d7d7d;--line:#242424;--acc:#c6ff2e}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.disp{font-family:Michroma,Inter,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- CARGA -->
+<style>
+#ld{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .5s .1s,visibility .6s}
+#ld.off{opacity:0;visibility:hidden}
+#ld b{font:400 20px Michroma,sans-serif;letter-spacing:.35em;padding-left:.35em}
+#ld i{display:block;width:160px;height:2px;background:var(--line);position:relative;overflow:hidden}
+#ld i::after{content:"";position:absolute;inset:0;background:var(--acc);transform:translateX(-100%);animation:ldb .9s ease forwards}
+@keyframes ldb{to{transform:none}}
+</style>
+<div id="ld"><b>ANFID</b><i></i></div>
+
+<!-- NAV -->
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;mix-blend-mode:normal;background:linear-gradient(#0a0a0acc,#0a0a0a00)}
+.logo{font:400 15px Michroma,sans-serif;letter-spacing:.3em}
+.soc{display:flex;gap:10px}
+.soc a{width:38px;height:38px;display:grid;place-items:center;background:#161616;border:1px solid var(--line);border-radius:12px;transition:background .25s,border-color .25s,transform .25s}
+.soc a:hover{background:var(--acc);border-color:var(--acc);color:#000;transform:translateY(-2px)}
+.soc svg{width:19px;height:19px;fill:currentColor}
+.soc .ig svg{fill:none;stroke:currentColor;stroke-width:2}
+</style>
+<header class="nav">
+  <a class="logo" href="#top">ANFID</a>
+  <nav class="soc" id="soc"></nav>
+</header>
+
+<!-- ESCENA 3D -->
+<style>
+.stage{position:relative;height:420vh}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#171717 0%,#0a0a0a 70%)}
+.big{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(60px,19vw,300px) Michroma,sans-serif;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px #2a2a2a;user-select:none;padding-bottom:6vh}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{position:absolute;left:20px;bottom:calc(8vh + 20px);max-width:80%;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.cap.on{opacity:1;transform:none}
+.cap small{display:block;font:500 12px Inter;letter-spacing:.3em;color:var(--acc);margin-bottom:10px}
+.cap h2{font:400 clamp(26px,6vw,64px) Michroma,sans-serif;line-height:1.05}
+.rail{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:2px;height:140px;background:var(--line)}
+.rail i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--acc)}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:500 11px Inter;letter-spacing:.35em;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .4s}
+.hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--acc),transparent);animation:dr 1.6s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.nogl #gl{display:none}
+.corner{position:absolute;width:26px;height:26px;border:1px solid #333}
+.c1{left:18px;top:74px;border-right:0;border-bottom:0}.c2{right:18px;top:74px;border-left:0;border-bottom:0}
+.c3{left:18px;bottom:18px;border-right:0;border-top:0}.c4{right:18px;bottom:18px;border-left:0;border-top:0}
+</style>
+<section class="stage" id="top">
+  <div class="pin">
+    <div class="big">ANFID</div>
+    <canvas id="gl"></canvas>
+    <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+    <div class="cap on"><small>01 / 03</small><h2>Buzos</h2></div>
+    <div class="cap"><small>02 / 03</small><h2>Remeras</h2></div>
+    <div class="cap"><small>03 / 03</small><h2>Colección</h2></div>
+    <div class="rail"><i id="rp"></i></div>
+    <div class="hint" id="hint">SCROLL</div>
+  </div>
+</section>
+
+<!-- CINTA -->
+<style>
+.strip{border-block:1px solid var(--line);overflow:hidden;background:var(--acc);color:#000}
+.strip div{display:flex;width:max-content;animation:mq 26s linear infinite}
+.strip span{font:400 13px Michroma,sans-serif;letter-spacing:.2em;padding:15px 28px;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="strip"><div id="mq"></div></div>
+
+<!-- PRODUCTOS -->
+<style>
+.shop{padding:90px 16px 70px;max-width:1280px;margin:0 auto}
+.shop h3{font:400 clamp(24px,5vw,48px) Michroma,sans-serif;margin-bottom:10px}
+.shop p.n{font-size:11px;letter-spacing:.2em;color:var(--mut);margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--line);border:1px solid var(--line)}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
+.tile{position:relative;aspect-ratio:3/4;background:#0f0f0f;display:block;overflow:hidden;cursor:pointer}
+.tile:nth-child(3n+2){background:#131313}.tile:nth-child(5n){background:#0c0c0c}
+.tile svg{position:absolute;inset:12% 8% 24%;width:84%;height:64%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tile .sh{fill:#ededed}.tile .dt{stroke:#0a0a0a;stroke-width:1.2;fill:none}
+.tile::before{content:"";position:absolute;inset:0;border:1px solid transparent;transition:border-color .25s;z-index:2;pointer-events:none}
+.tile:hover::before{border-color:var(--acc)}
+.tile:hover svg{transform:scale(1.07) translateY(-3%)}
+.tile .m{position:absolute;left:0;right:0;bottom:0;padding:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;background:linear-gradient(transparent,#000a)}
+.tile .m b{font:500 12px Inter;letter-spacing:.12em;text-transform:uppercase}
+.tile .m span{font:500 12px Inter;color:var(--acc);white-space:nowrap}
+.tile .go{position:absolute;right:0;top:0;width:34px;height:34px;background:var(--acc);color:#000;display:grid;place-items:center;transform:translate(100%,-100%);transition:transform .3s;z-index:3}
+.tile:hover .go{transform:none}
+.tile .go svg{position:static;width:16px;height:16px;fill:currentColor;transform:none!important}
+</style>
+<section class="shop" id="tienda">
+  <h3>Nueva<br>colección</h3>
+  <p class="n">TOCÁ UNA PRENDA PARA PEDIRLA POR WHATSAPP · FOTOS Y PRECIOS DE EJEMPLO</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- COMO COMPRAR -->
+<style>
+.how{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr}
+@media(min-width:760px){.how{grid-template-columns:repeat(3,1fr)}}
+.how div{padding:46px 24px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.how em{font:400 44px Michroma,sans-serif;font-style:normal;color:#262626;display:block;margin-bottom:18px}
+.how b{font:400 15px Michroma,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+</style>
+<section class="how">
+  <div><em>01</em><b>Elegí</b></div>
+  <div><em>02</em><b>Escribinos</b></div>
+  <div><em>03</em><b>Recibilo</b></div>
+</section>
+
+<!-- CIERRE -->
+<style>
+.end{padding:90px 20px 40px;text-align:center}
+.end h4{font:400 clamp(40px,14vw,200px) Michroma,sans-serif;letter-spacing:.04em;line-height:1}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:34px;background:var(--acc);color:#000;padding:18px 30px;font:400 13px Michroma,sans-serif;letter-spacing:.14em;transition:transform .25s,background .25s}
+.cta:hover{transform:translateY(-3px);background:#fff}
+.cta svg{width:20px;height:20px;fill:currentColor}
+.foot{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.14em;color:var(--mut);display:flex;flex-direction:column;gap:10px;align-items:center}
+.foot a{color:var(--ink)}
+</style>
+<section class="end">
+  <h4>ANFID</h4>
+  <a class="cta" id="cta" target="_blank" rel="noopener">ESCRIBINOS</a>
+  <div class="foot"><span id="ig"></span><span>Web hecha por <a href="https://vigolowebstudio.com" target="_blank" rel="noopener">Vigolo Web Studio</a></span></div>
+</section>
+
+<!-- WHATSAPP FLOTANTE -->
+<style>
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;width:56px;height:56px;border-radius:16px;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 26px #0008;transition:transform .25s}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:30px;height:30px;fill:#fff}
+</style>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp"></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============ CONFIG (todo lo editable acá) ============ */
+const CONFIG={
+  marca:"ANFID",
+  whatsapp:"5491128074105",          // EJEMPLO: cambiar por el número de Fido
+  instagram:"anfid.clothes",         // EJEMPLO
+  tiktok:"anfid.clothes",            // EJEMPLO
+  cinta:["ROPA IMPORTADA","NUEVA TEMPORADA","ANFID CLOTHES","CALIDAD PREMIUM","STOCK LIMITADO"],
+  productos:[ // EJEMPLO: reemplazar por fotos y precios reales
+    {n:"Buzo Oversize",p:40000,t:"hoodie"},
+    {n:"Remera Boxy",p:18000,t:"tee"},
+    {n:"Campera Zip",p:65000,t:"jacket"},
+    {n:"Jogger Cargo",p:32000,t:"jogger"},
+    {n:"Pack Boxer x3",p:12000,t:"boxer"},
+    {n:"Gorra Visera",p:14000,t:"cap"},
+    {n:"Chaleco",p:38000,t:"vest"},
+    {n:"Pack Medias x3",p:8000,t:"socks"}
+  ]
+};
+const $=s=>document.querySelector(s);
+const WA=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+const money=n=>"$ "+n.toLocaleString("es-AR",{maximumFractionDigits:0});
+
+/* iconos reales (redes) */
+const I={
+ wa:'<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>',
+ ig:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
+ tt:'<svg viewBox="0 0 24 24"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>',
+ ar:'<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>'
+};
+
+/* redes / CTA */
+$("#soc").innerHTML=
+ `<a class="ig" href="https://instagram.com/${CONFIG.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${I.ig}</a>`+
+ `<a href="https://tiktok.com/@${CONFIG.tiktok}" target="_blank" rel="noopener" aria-label="TikTok">${I.tt}</a>`+
+ `<a href="${WA("Hola! Vi la web de Anfid y quiero consultar.")}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.wa}</a>`;
+$("#fab").href=WA("Hola! Vi la web de Anfid y quiero consultar.");$("#fab").innerHTML=I.wa;
+$("#cta").href=$("#fab").href;$("#cta").innerHTML=I.wa+"ESCRIBINOS";
+$("#ig").textContent="@"+CONFIG.instagram;
+
+/* cinta */
+$("#mq").innerHTML=(CONFIG.cinta.map(t=>`<span>${t}</span>`).join("")).repeat(4);
+
+/* siluetas angulares */
+const S={
+ hoodie:'<polygon class="sh" points="30,26 70,26 70,84 30,84"/><polygon class="sh" points="30,28 12,72 24,78 30,56"/><polygon class="sh" points="70,28 88,72 76,78 70,56"/><polygon class="sh" points="38,14 62,14 62,28 38,28"/><polyline class="dt" points="40,28 50,40 60,28"/><polyline class="dt" points="36,62 64,62 64,76 36,76 36,62"/><polyline class="dt" points="30,78 70,78"/>',
+ tee:'<polygon class="sh" points="30,22 42,18 58,18 70,22 90,40 80,50 70,43 70,84 30,84 30,43 20,50 10,40"/><polyline class="dt" points="42,18 50,28 58,18"/>',
+ jacket:'<polygon class="sh" points="30,24 70,24 70,84 30,84"/><polygon class="sh" points="30,26 12,74 24,80 30,56"/><polygon class="sh" points="70,26 88,74 76,80 70,56"/><polygon class="sh" points="40,14 60,14 62,26 38,26"/><polyline class="dt" points="50,26 50,84"/><polyline class="dt" points="34,60 44,60 44,72 34,72 34,60"/><polyline class="dt" points="56,60 66,60 66,72 56,72 56,60"/>',
+ jogger:'<polygon class="sh" points="32,14 68,14 72,86 56,86 50,42 44,86 28,86"/><polyline class="dt" points="32,22 68,22"/><polyline class="dt" points="29,76 45,76"/><polyline class="dt" points="55,76 71,76"/>',
+ boxer:'<polygon class="sh" points="26,30 74,30 74,40 78,70 56,70 50,52 44,70 22,70 26,40"/><polyline class="dt" points="26,38 74,38"/>',
+ cap:'<polygon class="sh" points="22,60 22,46 32,32 68,32 78,46 78,60"/><polygon class="sh" points="52,60 94,60 94,68 52,68"/><polyline class="dt" points="50,32 50,60"/>',
+ vest:'<polygon class="sh" points="34,18 44,18 50,30 56,18 66,18 72,30 70,84 30,84 28,30"/><polyline class="dt" points="50,30 50,84"/><polyline class="dt" points="34,62 44,62 44,72 34,72 34,62"/>',
+ socks:'<polygon class="sh" points="38,12 62,12 62,56 82,68 82,86 36,86 38,56"/><polyline class="dt" points="38,24 62,24"/><polyline class="dt" points="38,32 62,32"/>'
+};
+$("#grid").innerHTML=CONFIG.productos.map(p=>{
+ const msg=`Hola! Me interesa ${p.n} (${money(p.p)}). ¿Lo tenés disponible?`;
+ return `<a class="tile" href="${WA(msg)}" target="_blank" rel="noopener" aria-label="Pedir ${p.n}">
+ <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">${S[p.t]}</svg>
+ <span class="go">${I.ar}</span>
+ <div class="m"><b>${p.n}</b><span>${money(p.p)}</span></div></a>`}).join("");
+
+/* carga */
+addEventListener("load",()=>setTimeout(()=>$("#ld").classList.add("off"),900));
+setTimeout(()=>$("#ld").classList.add("off"),3500);
+
+/* ============ ESCENA 3D ============ */
+(function(){
+ if(typeof THREE==="undefined"){document.body.classList.add("nogl");return}
+ const canvas=$("#gl");let R;
+ try{R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){document.body.classList.add("nogl");return}
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,.1,60);
+ scene.add(new THREE.AmbientLight(0xffffff,.55));
+ const d1=new THREE.DirectionalLight(0xffffff,.9);d1.position.set(4,6,6);scene.add(d1);
+ const d2=new THREE.PointLight(0xc6ff2e,.9,30);d2.position.set(-5,2,-4);scene.add(d2);
+
+ const PH=[{c:0x141414,ink:"#ffffff",edge:0xffffff},{c:0xe6e6e1,ink:"#0a0a0a",edge:0x000000},{c:0xc6ff2e,ink:"#0a0a0a",edge:0x000000}];
+ const bodyMat=new THREE.MeshStandardMaterial({color:PH[0].c,roughness:.85,metalness:.05});
+ const darkMat=new THREE.MeshStandardMaterial({color:0x050505,roughness:1});
+ const edgeMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.4});
+ const g=new THREE.Group();scene.add(g);
+ function box(w,h,d,x,y,z,mat,rz){
+  const geo=new THREE.BoxGeometry(w,h,d),m=new THREE.Mesh(geo,mat||bodyMat);
+  m.position.set(x,y,z);if(rz)m.rotation.z=rz;
+  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),edgeMat));g.add(m);return m}
+ box(2.3,2.6,.95,0,0,0);                    // cuerpo
+ box(2.45,.38,1.02,0,-1.42,0);              // elástico
+ box(.78,2.35,.85,-1.55,-.15,0,null,.2);    // mangas
+ box(.78,2.35,.85,1.55,-.15,0,null,-.2);
+ box(.82,.3,.9,-1.98,-1.3,0,null,.2);       // puños
+ box(.82,.3,.9,1.98,-1.3,0,null,-.2);
+ box(1.3,.95,1.05,0,1.7,-.12);              // capucha
+ box(.8,.4,.5,0,1.55,.22,darkMat);          // abertura capucha
+ box(1.5,.6,.12,0,-.65,.52);                // bolsillo
+ // placa con logo
+ const tc=document.createElement("canvas");tc.width=512;tc.height=160;const tx=tc.getContext("2d");
+ const tex=new THREE.CanvasTexture(tc);
+ function plate(ink){tx.clearRect(0,0,512,160);tx.fillStyle=ink;tx.font="400 78px Michroma, Arial, sans-serif";tx.textAlign="center";tx.textBaseline="middle";tx.fillText("ANFID",256,70);tx.fillRect(176,128,160,4);tex.needsUpdate=true}
+ const pl=new THREE.Mesh(new THREE.PlaneGeometry(1.7,.53),new THREE.MeshBasicMaterial({map:tex,transparent:true}));
+ pl.position.set(0,.55,.49);g.add(pl);
+ const back=pl.clone();back.rotation.y=Math.PI;back.position.z=-.49;g.add(back);
+ plate(PH[0].ink);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>plate(PH[ph].ink));
+ // piso
+ const grid=new THREE.GridHelper(24,24,0x2e2e2e,0x1a1a1a);grid.position.y=-1.95;scene.add(grid);
+
+ let w=0,h=0;
+ function size(){const r=canvas.getBoundingClientRect();w=r.width;h=r.height;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ new ResizeObserver(size).observe(canvas);size();
+
+ const stage=$(".stage"),caps=[...document.querySelectorAll(".cap")],rp=$("#rp"),hint=$("#hint");
+ let target=0,cur=0,ph=0,px=0,py=0,tpx=0,tpy=0,vis=true;
+ function onScroll(){const r=stage.getBoundingClientRect(),t=stage.offsetHeight-innerHeight;target=Math.min(1,Math.max(0,-r.top/t));hint.style.opacity=target>.03?0:1}
+ addEventListener("scroll",onScroll,{passive:true});onScroll();
+ addEventListener("pointermove",e=>{tpx=(e.clientX/innerWidth-.5);tpy=(e.clientY/innerHeight-.5)});
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+ const tcol=new THREE.Color();
+ const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+ function frame(t){
+  requestAnimationFrame(frame);if(!vis)return;
+  cur+=(target-cur)*.08;px+=(tpx-px)*.06;py+=(tpy-py)*.06;
+  const i=cur<.34?0:cur<.67?1:2;
+  if(i!==ph){ph=i;plate(PH[i].ink);caps.forEach((c,k)=>c.classList.toggle("on",k===i))}
+  tcol.setHex(PH[ph].c);bodyMat.color.lerp(tcol,.08);
+  tcol.setHex(PH[ph].edge);edgeMat.color.lerp(tcol,.1);
+  g.rotation.y=cur*Math.PI*2.2+px*.8+(still?0:Math.sin(t/1800)*.08);
+  g.rotation.x=py*.25;
+  g.position.y=still?0:Math.sin(t/1200)*.07;
+  const z=(7.6-cur*1.6)*(w/h<1?1.55:1);cam.position.set(0,.3,z);cam.lookAt(0,0,0);
+  rp.style.height=(cur*100)+"%";
+  R.render(scene,cam);
+ }
+ requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
