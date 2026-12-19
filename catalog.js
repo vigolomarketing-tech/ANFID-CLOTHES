@@ -12,8 +12,10 @@ const normal = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").t
 const wa = text => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text);
 const fullName = product => product.marca === "Marca a confirmar" ? product.nombre : product.marca + " · " + product.nombre;
 const baseBrand = product => product.marca.split(" / ")[0];
+const priceLabel = value => new Intl.NumberFormat("es-AR", {style:"currency",currency:"ARS",maximumFractionDigits:0}).format(value);
+const hasPrice = p => Number.isFinite(p.precio) && p.precio > 0;
 const generalMessage = "¡Hola! Vi la web de ANFID Clothes y quiero consultar por la colección.";
-const consultation = (p, size="") => "¡Hola! Me interesa " + fullName(p) + " (" + p.color + ", código " + p.id + ")" + (size ? " en talle " + size : "") + ". ¿Me confirmás disponibilidad y detalles?";
+const consultation = (p, size="") => "¡Hola! Me interesa " + fullName(p) + " (" + p.color + ", código " + p.id + ")" + (size ? " en talle " + size : "") + (hasPrice(p) ? " a " + priceLabel(p.precio) : "") + ". ¿Me confirmás disponibilidad y detalles?";
 
 function externalLink(element, url) {
   element.href = url;
@@ -38,7 +40,7 @@ const filters = $("#filters");
 const search = $("#search");
 const sort = $("#sort");
 const brand = $("#brand");
-const categories = ["Todos", "Con capucha", "Sin capucha", "Pantalones"].filter(c => c === "Todos" || PRODUCTS.some(p => p.categoria === c));
+const categories = ["Todos", "Remeras", "Hoodies", "Buzos", "Pantalones", "Bermudas", "Ojotas"].filter(c => c === "Todos" || PRODUCTS.some(p => p.categoria === c));
 const brands = [...new Set(PRODUCTS.map(baseBrand))].sort((a,b)=>a.localeCompare(b,"es-AR"));
 brand.append(...brands.map(b => new Option(b,b)));
 let selectedCategory = "Todos";
@@ -57,6 +59,8 @@ function renderFilters(){
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = category;
+    if (category === "Hoodies") button.title = "Buzos con capucha";
+    if (category === "Buzos") button.title = "Buzos sin capucha";
     button.setAttribute("aria-pressed", String(category === selectedCategory));
     button.addEventListener("click", () => {
       selectedCategory = category;
@@ -94,6 +98,8 @@ function productCard(product) {
   }
   const info = node("div", "product-info");
   info.append(node("p","product-category",product.marca), node("h3","product-name",product.nombre), node("p","product-color",product.color));
+  if (product.talles?.length) info.append(node("p", "product-sizes", "Talles: " + product.talles.join(" / ") + (product.calce ? " · " + product.calce : "")));
+  if (hasPrice(product)) info.append(node("p","product-price",priceLabel(product.precio)));
   const consult = node("a", "product-consult", "Consultar ↗");
   consult.setAttribute("aria-label", "Consultar por WhatsApp sobre " + fullName(product) + ", " + product.color);
   externalLink(consult, wa(consultation(product)));
@@ -106,9 +112,13 @@ function matchingProducts(){
   const words = query.split(/\s+/).filter(Boolean);
   const filtered = PRODUCTS.filter(p => (selectedCategory === "Todos" || p.categoria === selectedCategory) &&
     (!brand.value || baseBrand(p) === brand.value) &&
-    words.every(w => normal([p.nombre,p.categoria,p.marca,p.color,p.id].join(" ")).includes(w)));
+    words.every(w => normal([p.nombre,p.categoria,p.marca,p.color,p.id,p.linea,p.calce,...(p.talles || []), p.categoria === "Hoodies" ? "buzo con capucha" : p.categoria === "Buzos" ? "buzo sin capucha" : ""].join(" ")).includes(w)));
   if(sort.value === "brand") filtered.sort((a,b)=>a.marca.localeCompare(b.marca,"es-AR") || a.nombre.localeCompare(b.nombre,"es-AR"));
   if(sort.value === "name") filtered.sort((a,b)=>a.nombre.localeCompare(b.nombre,"es-AR") || a.marca.localeCompare(b.marca,"es-AR"));
+  if(sort.value === "price-asc" || sort.value === "price-desc"){
+    const dir = sort.value === "price-asc" ? 1 : -1;
+    filtered.sort((a,b)=>Number(hasPrice(b))-Number(hasPrice(a)) || (hasPrice(a)&&hasPrice(b) ? dir*(a.precio-b.precio) : 0));
+  }
   return filtered;
 }
 
@@ -150,7 +160,13 @@ function openProduct(product, trigger) {
   lastFocused = trigger;
   $("#detail-name").textContent = product.nombre;
   $("#detail-color").textContent = product.color;
-  $("#detail-category").textContent = product.marca+" · "+product.categoria;
+  $("#detail-category").textContent = product.marca+" · "+product.categoria+(product.linea && product.linea !== "Ojotas" ? " · "+product.linea : "");
+  const price=$("#detail-price");
+  price.hidden=!hasPrice(product);
+  price.textContent=hasPrice(product)?priceLabel(product.precio):"";
+  const sizeInfo=$("#detail-size-info");
+  sizeInfo.hidden=!(product.talles?.length);
+  sizeInfo.textContent=product.talles?.length ? "Talles: "+product.talles.join(" / ")+(product.calce ? " · "+product.calce : "") : "";
   $("#detail-note").textContent = "Código de producto: "+product.id;
   $("#detail-caption").textContent = CONFIG.contactoConfirmado ? "Confirmá disponibilidad y detalles con nosotros antes de comprar." : "Confirmá disponibilidad y detalles antes de comprar. Contacto de referencia.";
   const thumbs=$("#gallery-thumbs");
@@ -162,6 +178,8 @@ function openProduct(product, trigger) {
   }));
   thumbs.hidden=product.imagenes.length===1;
   showPhoto(0);
+  const sizes=product.talles?.length ? product.talles : ["XS","S","M","L","XL","XXL","Otro"];
+  $("#size").replaceChildren(new Option("A consultar",""),...sizes.map(t=>new Option(t,t)));
   $("#size").value="";
   updateDetailLink();
   if (typeof dialog.showModal === "function") dialog.showModal();
@@ -193,7 +211,7 @@ dialog.addEventListener("click", e => {
 });
 dialog.addEventListener("close", () => { lastFocused?.focus(); currentProduct = null; });
 $("#size").addEventListener("change", updateDetailLink);
-$("#size").append(...["XS","S","M","L","XL","XXL","Otro"].map(t=>new Option(t,t)));
+
 search.addEventListener("input", updateProducts);
 sort.addEventListener("change", updateProducts);
 brand.addEventListener("change", updateProducts);

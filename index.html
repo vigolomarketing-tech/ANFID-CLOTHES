@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/editorial.webp">
-  <link rel="stylesheet" href="styles.css?v=20261218-catalogo">
-  <script src="products.js?v=20261218-catalogo" defer></script>
-  <script src="catalog.js?v=20261218-catalogo" defer></script>
+  <link rel="preload" as="image" href="assets/editorial-coleccion.webp">
+  <link rel="stylesheet" href="styles.css?v=20261218-verano">
+  <script src="products.js?v=20261218-verano" defer></script>
+  <script src="catalog.js?v=20261218-verano" defer></script>
 </head>
 <body>
   <a class="skip" href="#tienda">Saltar al catálogo</a>
@@ -35,7 +35,7 @@
 
   <main>
     <section class="hero" aria-labelledby="hero-heading">
-      <img class="hero-image" src="assets/editorial.webp" alt="Editorial de moda urbana: dos modelos con prendas oscuras en una arquitectura de piedra." width="1536" height="1024" fetchpriority="high">
+      <img class="hero-image" src="assets/editorial-coleccion.webp" alt="Editorial ilustrativa: modelo con buzo blanco Louis Vuitton de monograma degradado y modelo con hoodie negro Dior." width="1536" height="1024" fetchpriority="high">
       <div class="hero-shade"></div>
       <div class="shell hero-content">
         <div class="hero-copy">
@@ -45,7 +45,7 @@
           <a class="button button-light" href="#tienda">Explorar colección <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div class="hero-credit">ANFID CLOTHES <span> / </span> EDITORIAL</div>
+      <div class="hero-credit">ANFID CLOTHES <span> / </span> EDITORIAL ILUSTRATIVA</div>
       <a href="#tienda" class="hero-scroll" aria-label="Ver catálogo">↓</a>
     </section>
 
@@ -55,7 +55,7 @@
           <p class="eyebrow">ANFID / LA COLECCIÓN</p>
           <h2 id="shop-heading">La selección<span class="period">.</span></h2>
         </div>
-        <p>Explorá las prendas y consultanos por disponibilidad, talles y detalles.</p>
+        <p>Descubrí la colección de verano, hoodies, buzos y más. Consultanos por disponibilidad.</p>
       </div>
       <div class="catalog-controls">
         <div class="filter-list" role="group" aria-label="Filtrar categorías" id="filters"></div>
@@ -74,12 +74,14 @@
             <option value="featured">Recomendados</option>
             <option value="brand">Marca A–Z</option>
             <option value="name">Nombre A–Z</option>
+            <option value="price-asc">Menor precio</option>
+            <option value="price-desc">Mayor precio</option>
           </select>
         </label>
       </div>
       <div class="catalog-meta">
         <p id="count" role="status" aria-live="polite"></p>
-        <p id="catalog-note">Consultá por talles y disponibilidad</p>
+        <p id="catalog-note">Precios en pesos argentinos · Consultá disponibilidad</p>
       </div>
       <div class="products" id="products"></div>
       <div class="load-more" id="load-more" hidden><button class="button button-dark" id="more" type="button">Ver más prendas <span aria-hidden="true">↓</span></button></div>
@@ -147,6 +149,8 @@
       <p class="eyebrow" id="detail-category"></p>
       <h2 id="detail-name"></h2>
       <p id="detail-color" class="detail-color"></p>
+      <p id="detail-price" class="detail-price" hidden></p>
+      <p id="detail-size-info" class="detail-size-info" hidden></p>
       <p id="detail-note" class="detail-note"></p>
       <label for="size" id="size-label">Talle deseado (opcional)</label>
       <select id="size"><option value="">A consultar</option></select>

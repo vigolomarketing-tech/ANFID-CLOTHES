@@ -246,3 +246,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .detail-copy h2{font-size:32px}
   .gallery-arrow{width:33px;height:37px;font-size:25px}
 }
+
+/* Fichas de verano con talles y precios confirmados. */
+.product-price{font-weight:700;font-size:17px;letter-spacing:-.02em;color:var(--ink);margin-top:9px}
+.product-sizes{color:var(--muted);font-size:12px;line-height:1.5;margin-top:5px}
+.detail-price{font-weight:700}
+.detail-size-info{font-size:13px;line-height:1.55;color:var(--muted);margin-top:10px}
+@media(max-width:700px){.product-price{font-size:15px}.product-sizes{font-size:11px}.hero-image{object-position:83% 32%}}
