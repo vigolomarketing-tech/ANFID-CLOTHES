@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/editorial.webp">
   <link rel="stylesheet" href="styles.css">
+  <script src="products.js" defer></script>
   <script src="catalog.js" defer></script>
 </head>
 <body>
@@ -58,6 +59,10 @@
       </div>
       <div class="catalog-controls">
         <div class="filter-list" role="group" aria-label="Filtrar categorías" id="filters"></div>
+        <label class="sort brand-filter">
+          <span class="sr-only">Filtrar por marca</span>
+          <select id="brand"><option value="">Todas las marcas</option></select>
+        </label>
         <div class="search-wrap">
           <label class="sr-only" for="search">Buscar prendas</label>
           <span class="search-icon" aria-hidden="true"></span>
@@ -67,17 +72,17 @@
           <span class="sr-only">Ordenar productos</span>
           <select id="sort">
             <option value="featured">Recomendados</option>
-            <option value="asc">Menor precio</option>
-            <option value="desc">Mayor precio</option>
+            <option value="brand">Marca A–Z</option>
             <option value="name">Nombre A–Z</option>
           </select>
         </label>
       </div>
       <div class="catalog-meta">
         <p id="count" role="status" aria-live="polite"></p>
-        <p id="demo-note">Catálogo de muestra · Imágenes, precios y contactos de referencia</p>
+        <p id="catalog-note">Consultá por talles y disponibilidad</p>
       </div>
       <div class="products" id="products"></div>
+      <div class="load-more" id="load-more" hidden><button class="button button-dark" id="more" type="button">Ver más prendas <span aria-hidden="true">↓</span></button></div>
       <div class="empty" id="empty" hidden>
         <h3>No encontramos prendas</h3>
         <p>Probá otra búsqueda o explorá toda la colección.</p>
@@ -98,7 +103,7 @@
 
     <section class="services shell" aria-label="Cómo comprar">
       <article><span class="service-mark" aria-hidden="true">01</span><div><h3>Elegí tu prenda</h3><p>Encontrá la pieza que va con vos.</p></div></article>
-      <article><span class="service-mark" aria-hidden="true">02</span><div><h3>Consultanos</h3><p>Confirmá talle, precio y disponibilidad.</p></div></article>
+      <article><span class="service-mark" aria-hidden="true">02</span><div><h3>Consultanos</h3><p>Confirmá talle y disponibilidad.</p></div></article>
       <article><span class="service-mark" aria-hidden="true">03</span><div><h3>Coordinamos</h3><p>Acordá el pago y la entrega directamente.</p></div></article>
     </section>
 
@@ -111,7 +116,7 @@
         <div class="contact-actions">
           <p>¿Buscás una prenda en particular? Escribinos.</p>
           <a class="button button-light" id="contact-wa" href="#contacto">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
-          <div class="socials"><a id="contact-ig" href="#contacto">Instagram ↗</a><a id="contact-tt" href="#contacto">TikTok ↗</a></div>
+          <div class="socials"><a id="contact-ig" href="#contacto">Instagram ↗</a></div>
           <p class="contact-note" id="contact-note">Datos de contacto de referencia, pendientes de confirmación.</p>
         </div>
       </div>
@@ -129,11 +134,19 @@
 
   <dialog id="product-dialog" class="product-dialog" aria-labelledby="detail-name">
     <button class="dialog-close icon-button" id="close-dialog" aria-label="Cerrar detalle">×</button>
-    <div class="detail-image-wrap"><img id="detail-image" alt="" width="500" height="500"></div>
+    <div class="detail-gallery">
+      <div class="detail-image-wrap">
+        <img id="detail-image" alt="" width="500" height="500">
+        <button class="gallery-arrow gallery-prev" id="prev-photo" type="button" aria-label="Foto anterior">‹</button>
+        <button class="gallery-arrow gallery-next" id="next-photo" type="button" aria-label="Foto siguiente">›</button>
+        <span class="gallery-count" id="gallery-count" aria-live="polite"></span>
+      </div>
+      <div class="gallery-thumbs" id="gallery-thumbs" aria-label="Fotos de la prenda"></div>
+    </div>
     <div class="detail-copy">
       <p class="eyebrow" id="detail-category"></p>
       <h2 id="detail-name"></h2>
-      <p id="detail-price" class="detail-price"></p>
+      <p id="detail-color" class="detail-color"></p>
       <p id="detail-note" class="detail-note"></p>
       <label for="size" id="size-label">Talle deseado (opcional)</label>
       <select id="size"><option value="">A consultar</option></select>

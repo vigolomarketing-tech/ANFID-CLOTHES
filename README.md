@@ -1,12 +1,13 @@
 # ANFID Clothes
 
-Tienda estática optimizada para GitHub Pages. No requiere instalar dependencias ni ejecutar un build: el sitio se sirve desde `index.html`.
+Tienda estática para GitHub Pages. No requiere instalación ni un build.
 
-## Cómo actualizar la tienda
+## Actualizar el catálogo
 
-1. Editá `CONFIG` al principio de `catalog.js` para confirmar el número de WhatsApp (código de país + número sin espacios), Instagram y TikTok. Cambiá `contactoConfirmado` a `true` únicamente cuando los contactos sean correctos.
-2. Para cada prenda, actualizá nombre, precio en ARS, categoría, foto relativa a `assets/` y talles consultables. Se puede poner `precio: null` para mostrar «Precio a consultar». Opcionalmente añadí `marca` para incluirla en la búsqueda; incorporala también en el nombre cuando corresponda.
-3. Las imágenes iniciales fueron generadas como referencia editorial y de catálogo. No representan productos reales ni autentican ninguna marca. Reemplazalas por fotografías autorizadas del stock real y verificá precios, marcas, talles y disponibilidad antes de desactivar `catalogoDemo`.
-4. Subí los cambios a la rama publicada por GitHub Pages.
+- `products.js` contiene las fichas y las fotos de cada prenda. Los códigos ANF-xxx permiten identificar exactamente la consulta de un cliente. Los precios no se muestran por pedido de ANFID. Los nombres son descriptivos, no nombres oficiales de colecciones.
+- `catalog.js` contiene los enlaces de contacto y la lógica de buscador, filtros, galerías y consultas. Los talles son una preferencia consultable, no un inventario de talles disponibles.
+- Colocá fotos autorizadas en `assets/productos/`, idealmente en WebP, y agregalas al arreglo `imagenes` de cada ficha. La primera es la portada de la ficha. Las fotos originales de Drive se conservaron sin alteraciones de contenido; se corrigió la orientación y se optimizaron para la web. Se omitieron seis duplicados exactos.
+- El sitio usa un catálogo de 58 fichas agrupadas visualmente, con 94 fotos únicas. Los grupos, marcas, colores y descripciones deben revisarse con el inventario definitivo; las marcas no identificables con certeza se etiquetan como «Marca a confirmar».
+- Los pedidos se consultan mediante WhatsApp; no hay checkout ni procesamiento de pagos integrado.
 
-Los pedidos se consultan mediante WhatsApp; no hay checkout ni procesamiento de pagos integrado. Las fotos de muestra se guardan como WebP livianos en `assets/`. La portada no requiere WebGL.
+Subí los cambios a la rama publicada por GitHub Pages.
