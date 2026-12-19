@@ -3,7 +3,7 @@
 /* Datos de contacto: actualizar cuando se confirme el canal de ventas. */
 const CONFIG = {
   whatsapp: "5491128074105",
-  instagram: "anfid.clothes",
+  instagram: "",
   contactoConfirmado: true
 };
 
@@ -21,8 +21,13 @@ function externalLink(element, url) {
   element.rel = "noopener noreferrer";
   if (!CONFIG.contactoConfirmado) element.title = "Contacto de referencia: pendiente de confirmar";
 }
-externalLink($("#header-social"), "https://www.instagram.com/" + CONFIG.instagram + "/");
-externalLink($("#contact-ig"), "https://www.instagram.com/" + CONFIG.instagram + "/");
+if (CONFIG.instagram) {
+  externalLink($("#header-social"), "https://www.instagram.com/" + CONFIG.instagram + "/");
+  externalLink($("#contact-ig"), "https://www.instagram.com/" + CONFIG.instagram + "/");
+  $("#header-social").hidden = false;
+  $("#contact-ig").hidden = false;
+  $("#social-links").hidden = false;
+}
 externalLink($("#contact-wa"), wa(generalMessage));
 $("#contact-note").hidden = CONFIG.contactoConfirmado;
 if (!CONFIG.contactoConfirmado) $("#catalog-note").textContent = "Contacto de referencia · Consultá por talles";
